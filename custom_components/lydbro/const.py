@@ -98,13 +98,11 @@ KNOWN_BUTTONS: Final = (
 #   - "Play/Pause": the Essence has one key for both.
 #   - "<Button> + Volume Up/Down": the wheel turned while a button is held.
 #     These reach Home Assistant only; the bridge does nothing with them.
-# "Previous" and "Stop" are also sent by a Beoremote One.
+# "Previous" is also sent by a Beoremote One (and was dropped before 1.1.0).
 _ESSENCE_PHYSICAL: Final = ("Play/Pause", "Next", "Previous", "Mute")
 ESSENCE_BUTTONS: Final = (
     "Play/Pause",
     "Previous",
-    "Stop",
-    "Record",
     *(f"{b} + Volume {d}" for b in _ESSENCE_PHYSICAL for d in ("Up", "Down")),
 )
 
