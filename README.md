@@ -82,7 +82,7 @@ don't need dashboard wiring:
 | `sensor` | Last button press | Timestamp (`device_class: timestamp`) of the most recent Beoremote press, with `name` / `kind` / `mode` as attributes. Perfect for a "last activity" card. |
 | `sensor` | Current mode | Enum (`music` / `tv` / `radio` / `homemedia` / `games` / `control`). Tracks whichever mode the remote was last observed in. Good for dashboard conditionals - show different cards based on what the user is doing. |
 | `sensor` | IP address | Diagnostic - the bridge's LAN address, for when you need to open its web UI from an automation. |
-| `button` | Play / Pause / Next / Fast Forward / Rewind / Volume Up / Volume Down / Mute / Power / Up / Down / Left / Right / Select / Menu / Back / Home / Info / Guide / Music / TV / List / Channel Up / Channel Down / Red / Green / Yellow / Blue / 0–9 | One virtual remote-key button per canonical Beoremote One event. Pressing each fires `send_remote_key` with the matching key, so you can drag e.g. **Play** onto a Lovelace card without scripting. |
+| `button` | Play / Pause / Next / Previous / Fast Forward / Rewind / Volume Up / Volume Down / Mute / Power / Up / Down / Left / Right / Select / Menu / Back / Home / Info / Guide / Music / TV / List / Channel Up / Channel Down / Red / Green / Yellow / Blue / 0–9 | One virtual remote-key button per canonical Beoremote One event. Pressing each fires `send_remote_key` with the matching key, so you can drag e.g. **Play** onto a Lovelace card without scripting. |
 
 ### Device triggers
 

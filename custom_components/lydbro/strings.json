@@ -83,6 +83,7 @@
       "remote_key_play": { "name": "Play" },
       "remote_key_pause": { "name": "Pause" },
       "remote_key_next": { "name": "Next" },
+      "remote_key_previous": { "name": "Previous" },
       "remote_key_fast_forward": { "name": "Fast forward" },
       "remote_key_rewind": { "name": "Rewind" },
       "remote_key_volume_up": { "name": "Volume up" },

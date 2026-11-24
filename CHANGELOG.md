@@ -8,10 +8,12 @@ All notable changes to this integration are documented here.
   later can pair with either a Beoremote One or an Essence). The button
   event entity and the device triggers now know the Essence's
   "Play/Pause" key and its button-plus-wheel combinations, for example
-  "Mute + Volume Up". "Previous" is accepted as well (a Beoremote One
-  sends it too, and it used to be dropped). On an Essence a long press arrives as a hold on its own, without
+  "Mute + Volume Up". On an Essence a long press arrives as a hold on its own, without
   a click first, so an automation on the long press does not also run
   the short-press one.
+- The Previous key is now known, like Next: its presses arrive as
+  events and device triggers (they used to be dropped), and there is a
+  new virtual "Previous" button.
 - The "Beoremote link" sensor turns off while an Essence remote sleeps
   between uses. That is the remote saving battery, not a fault.
 

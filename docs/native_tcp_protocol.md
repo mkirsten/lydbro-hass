@@ -164,7 +164,7 @@ Unknown names produce `result.ok=false, error:"unknown key"`.
 
 | Group | Key names |
 |---|---|
-| Playback | `Play`, `Pause`, `Next`, `Fast Forward`, `Rewind` |
+| Playback | `Play`, `Pause`, `Next`, `Previous`, `Fast Forward`, `Rewind` |
 | Volume | `Volume Up`, `Volume Down`, `Mute` |
 | Power | `Power` |
 | Navigation | `Up`, `Down`, `Left`, `Right`, `Select`, `Menu`, `Back`, `Home` |
