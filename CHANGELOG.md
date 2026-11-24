@@ -2,6 +2,19 @@
 
 All notable changes to this integration are documented here.
 
+## [1.1.0] - unreleased
+
+- Support for the Beosound Essence Remote (Lydbro One firmware 1.3 and
+  later can pair with either a Beoremote One or an Essence). The button
+  event entity and the device triggers now know the Essence's
+  "Play/Pause" key and its button-plus-wheel combinations, for example
+  "Mute + Volume Up". "Previous", "Stop" and "Record" are accepted as
+  well. On an Essence a long press arrives as a hold on its own, without
+  a click first, so an automation on the long press does not also run
+  the short-press one.
+- The "Beoremote link" sensor turns off while an Essence remote sleeps
+  between uses. That is the remote saving battery, not a fault.
+
 ## [1.0.2] - 2026-10-10
 
 - Ready for Home Assistant 2027.8: the device lookup behind Beoremote

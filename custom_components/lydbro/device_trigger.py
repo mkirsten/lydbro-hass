@@ -30,7 +30,7 @@ from .const import (
     EVENT_BUS_BUTTON,
     EVENT_BUS_MENU,
     EVENT_BUS_SCENE,
-    KNOWN_BUTTONS,
+    EVENT_BUTTONS,
 )
 
 # Trigger-type string convention:
@@ -46,7 +46,7 @@ TRIGGER_KINDS = ("click", "hold", "double")
 
 def _button_trigger_types() -> list[str]:
     out: list[str] = []
-    for name in KNOWN_BUTTONS:
+    for name in EVENT_BUTTONS:
         for kind in TRIGGER_KINDS:
             out.append(f"button_{name}_{kind}")
     return out

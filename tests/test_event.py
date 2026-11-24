@@ -88,6 +88,39 @@ async def test_button_event_known_name_triggers_and_carries_attributes(
     assert state.attributes["mode"] == "MUSIC"
 
 
+async def test_button_event_essence_play_pause_triggers(
+    hass: HomeAssistant, fake_server: FakeLydbroServer
+) -> None:
+    """The Beosound Essence Remote's single Play/Pause key is a known event."""
+    await _setup(hass, fake_server)
+
+    await fake_server.push_event("button_press", name="Play/Pause", kind="hold", mode="MUSIC")
+    await _wait_for_state(
+        hass,
+        BUTTON_ENTITY_ID,
+        lambda s: s.attributes.get("event_type") == "Play/Pause",
+    )
+    state = hass.states.get(BUTTON_ENTITY_ID)
+    assert state is not None
+    assert state.attributes["kind"] == "hold"
+
+
+async def test_button_event_essence_combo_triggers(
+    hass: HomeAssistant, fake_server: FakeLydbroServer
+) -> None:
+    """Wheel turned while a button is held arrives as '<Button> + Volume Up'."""
+    await _setup(hass, fake_server)
+
+    await fake_server.push_event(
+        "button_press", name="Mute + Volume Up", kind="click", mode="MUSIC"
+    )
+    await _wait_for_state(
+        hass,
+        BUTTON_ENTITY_ID,
+        lambda s: s.attributes.get("event_type") == "Mute + Volume Up",
+    )
+
+
 async def test_button_event_unknown_name_dropped(
     hass: HomeAssistant, fake_server: FakeLydbroServer
 ) -> None:

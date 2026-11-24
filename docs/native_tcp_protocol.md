@@ -56,6 +56,17 @@ client → {"t":"cmd","id":1,"cmd":"reboot"}
 server → {"t":"result","id":1,"ok":true}
 ```
 
+- `remote_type` (firmware 1.3.0+, additive, also in `state`) says which
+  remote is paired with the bridge: `"none"`, `"beoremote_one"` or
+  `"essence"` (Beosound Essence Remote). Older firmware omits it; treat a
+  missing field as unknown. An Essence sends `button_press` events only,
+  always with `mode` `"MUSIC"`: `Play/Pause`, `Next`, `Previous`, `Mute`,
+  `Volume Up`, `Volume Down`, kind `click` or `hold`, plus
+  `<Button> + Volume Up|Down` when the wheel is turned while a button is
+  held. Unlike a Beoremote One, an Essence button gives exactly one of
+  these per press: a `click` when a short press is released, or a `hold`
+  after 500 ms with no `click`, or the wheel combination events with
+  neither. It sleeps between uses, so `ble_connected` goes false and back.
 - `v` is the protocol major version. **v2 is current.** Server and
   client MUST match exactly; mismatches are rejected at handshake
   time (see Versioning).
@@ -105,7 +116,7 @@ evolution works without bumping `v`.
 ## State frames (server → client)
 
 ```jsonc
-{"t":"state","fw":"0.13.0","ip":"192.168.0.195","eth_up":true,"safe_mode":false,"boot_phase":"Ready","ble_connected":true,"battery":87,"source":"sonos_kitchen","remote_name":"Lab Beoremote One"}
+{"t":"state","fw":"0.13.0","ip":"192.168.0.195","eth_up":true,"safe_mode":false,"boot_phase":"Ready","ble_connected":true,"battery":87,"source":"sonos_kitchen","remote_name":"Lab Beoremote One","remote_type":"beoremote_one"}
 ```
 
 Sent automatically once after `hello_ack` (initial snapshot), and on

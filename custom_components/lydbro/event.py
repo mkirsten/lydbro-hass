@@ -24,7 +24,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import LydbroConfigEntry
-from .const import KNOWN_BUTTONS, SIGNAL_EVENT
+from .const import EVENT_BUTTONS, SIGNAL_EVENT
 from .coordinator import LydbroCoordinator
 from .entity import LydbroEntity
 
@@ -75,7 +75,7 @@ class _LydbroEventBase(LydbroEntity, EventEntity):
 
 
 class LydbroButtonEvent(_LydbroEventBase):
-    """Physical Beoremote One button presses."""
+    """Physical button presses from the paired remote."""
 
     _attr_device_class = EventDeviceClass.BUTTON
 
@@ -83,7 +83,7 @@ class LydbroButtonEvent(_LydbroEventBase):
         super().__init__(coordinator, "button")
         # Per-instance list - never mutate a class-level list, that would
         # leak state across devices on a multi-bridge install.
-        self._attr_event_types = list(KNOWN_BUTTONS)
+        self._attr_event_types = list(EVENT_BUTTONS)
 
     @callback
     def _handle_frame(self, frame: dict[str, Any]) -> None:
@@ -94,7 +94,7 @@ class LydbroButtonEvent(_LydbroEventBase):
             # Drop rather than mutate event_types at runtime - HA's
             # event platform doesn't reliably propagate dynamic
             # additions to the frontend picker. If firmware starts
-            # emitting a new button, add it to KNOWN_BUTTONS in const.py.
+            # emitting a new button, add it to EVENT_BUTTONS in const.py.
             return
         self._trigger_event(
             name,

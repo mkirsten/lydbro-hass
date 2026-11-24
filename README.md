@@ -64,7 +64,7 @@ connection; commands flow back through the same socket.
 | `sensor` | Beoremote battery | Battery % of the paired Beoremote One (device class `battery`). |
 | `sensor` | Boot phase | Diagnostic - what the bridge is doing during startup. |
 | `sensor` | Firmware | Reported firmware version of the bridge. |
-| `binary_sensor` | Beoremote link | `connectivity` - is a Beoremote currently paired over BLE. |
+| `binary_sensor` | Beoremote link | `connectivity` - is the remote currently connected over BLE. With a Beosound Essence Remote this turns off whenever the remote sleeps between uses. |
 | `binary_sensor` | Ethernet | Diagnostic. |
 | `binary_sensor` | Safe mode | `problem` - fires if the bridge has entered crash-loop safe mode. |
 | `button` | Reboot | Reboot the bridge. |
@@ -279,7 +279,8 @@ fast with a readable error rather than silently garbling events.
 
 | lydbro-hass | Lydbro One FW | Protocol |
 |-------------|---------------|----------|
-| 1.0.0+      | 1.0.0 – 1.1.1 | v2       |
+| 1.1.0+      | 1.3.0+ (adds the Beosound Essence Remote) | v2 |
+| 1.0.0+      | 1.0.0 – 1.2.x | v2       |
 | 0.2.6       | 1.0.0+        | v2       |
 | 0.2.x       | 0.13.0 – 0.57.x | v2     |
 | 0.1.x       | 0.11.9.3 – 0.12.4 | v1   |

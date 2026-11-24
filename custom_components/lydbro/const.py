@@ -92,6 +92,25 @@ KNOWN_BUTTONS: Final = (
     "9",
 )
 
+# Extra button names the firmware publishes as events but that get no
+# virtual-remote button entity. Mostly the Beosound Essence Remote (Lydbro
+# One firmware 1.3+ pairs with either remote):
+#   - "Play/Pause": the Essence has one key for both.
+#   - "<Button> + Volume Up/Down": the wheel turned while a button is held.
+#     These reach Home Assistant only; the bridge does nothing with them.
+# "Previous" and "Stop" are also sent by a Beoremote One.
+_ESSENCE_PHYSICAL: Final = ("Play/Pause", "Next", "Previous", "Mute")
+ESSENCE_BUTTONS: Final = (
+    "Play/Pause",
+    "Previous",
+    "Stop",
+    "Record",
+    *(f"{b} + Volume {d}" for b in _ESSENCE_PHYSICAL for d in ("Up", "Down")),
+)
+
+# Every button name the event entity and the device triggers accept.
+EVENT_BUTTONS: Final = KNOWN_BUTTONS + ESSENCE_BUTTONS
+
 # Remote button press kinds published by the firmware
 BUTTON_KINDS: Final = ("click", "hold", "release", "double")
 
