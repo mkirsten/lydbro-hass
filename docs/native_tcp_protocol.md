@@ -60,7 +60,7 @@ server → {"t":"result","id":1,"ok":true}
   remote is paired with the bridge: `"none"`, `"beoremote_one"` or
   `"essence"` (Beosound Essence Remote). Older firmware omits it; treat a
   missing field as unknown. An Essence sends `button_press` events only,
-  always with `mode` `"MUSIC"`: `Play/Pause`, `Next`, `Previous`, `Mute`,
+  always with `mode` `"MUSIC"`: `Play`, `Next`, `Previous`, `Mute`,
   `Volume Up`, `Volume Down`, kind `click` or `hold`, plus
   `<Button> + Volume Up|Down` when the wheel is turned while a button is
   held. Unlike a Beoremote One, an Essence button gives exactly one of

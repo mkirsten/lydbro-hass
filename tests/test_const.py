@@ -22,6 +22,13 @@ def test_previous_is_a_known_button() -> None:
     assert "Previous" not in ESSENCE_BUTTONS
 
 
+def test_essence_play_key_is_called_play() -> None:
+    """The firmware names the Essence's first key Play, never Play/Pause."""
+    assert "Play/Pause" not in EVENT_BUTTONS
+    assert not any(name.startswith("Play/Pause") for name in EVENT_BUTTONS)
+    assert "Play + Volume Up" in ESSENCE_BUTTONS
+
+
 def test_no_name_is_listed_twice() -> None:
     assert len(EVENT_BUTTONS) == len(set(EVENT_BUTTONS))
 
