@@ -11,6 +11,11 @@ All notable changes to this integration are documented here.
   combinations, for example "Mute + Volume Up". On an Essence a long
   press arrives as a hold on its own, without a click first, so an
   automation on the long press does not also run the short-press one.
+  Long presses and button-plus-wheel combinations are only sent when
+  they are switched on for that button on the bridge (its Essence page,
+  Custom, "Only send to HA system" or a speaker / TV command; firmware
+  1.3.28 and later). Out of the box they are off, which is what lets the
+  buttons act the moment they are pressed.
 - The Previous key is now known, like Next: its presses arrive as
   events and device triggers (they used to be dropped), and there is a
   new virtual "Previous" button.
