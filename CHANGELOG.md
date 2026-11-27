@@ -27,6 +27,10 @@ All notable changes to this integration are documented here.
   yourself is kept.
 - "Remote link" turns off while an Essence remote sleeps between uses.
   That is the remote saving battery, not a fault.
+- Fix: if setting up the integration is interrupted (Home Assistant
+  stopping or reloading it at that moment), its connection to the bridge
+  is now closed. It used to keep running in the background, which could
+  leave two connections to the same bridge until the next restart.
 - "Remote battery" shows the last known level also while the remote is
   not connected (it used to read Unavailable then, which for an Essence
   was nearly always). It is unavailable only until a level has been read.

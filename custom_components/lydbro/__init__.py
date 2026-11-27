@@ -28,11 +28,20 @@ PLATFORMS: list[Platform] = [
 async def async_setup_entry(hass: HomeAssistant, entry: LydbroConfigEntry) -> bool:
     """Set up Lydbro from a config entry."""
     coordinator = LydbroCoordinator(hass, entry)
-    await coordinator.async_start()
+    # From here on a connection task is running in the background. If setup
+    # does not finish (it is cancelled because Home Assistant is stopping or
+    # the entry is being reloaded, or a platform fails to set up), nothing
+    # would ever stop that task: the entry never becomes "loaded", so
+    # async_unload_entry is not called for it. Stop it here in that case.
+    try:
+        await coordinator.async_start()
 
-    entry.runtime_data = coordinator
+        entry.runtime_data = coordinator
 
-    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+        await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    except BaseException:
+        await coordinator.async_stop()
+        raise
 
     async_register_services(hass)
 
