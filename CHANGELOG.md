@@ -27,6 +27,9 @@ All notable changes to this integration are documented here.
   yourself is kept.
 - "Remote link" turns off while an Essence remote sleeps between uses.
   That is the remote saving battery, not a fault.
+- "Remote battery" shows the last known level also while the remote is
+  not connected (it used to read Unavailable then, which for an Essence
+  was nearly always). It is unavailable only until a level has been read.
 
 ## [1.0.2] - 2026-10-10
 

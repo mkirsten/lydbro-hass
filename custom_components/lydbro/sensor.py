@@ -58,7 +58,11 @@ SENSORS: tuple[LydbroSensorDescription, ...] = (
         device_class=SensorDeviceClass.BATTERY,
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement=PERCENTAGE,
-        available_fn=lambda s: bool(s.get("ble_connected")),
+        # Available whenever a level is known, connected or not. The bridge
+        # keeps the last level while the remote is out of touch, and a
+        # Beosound Essence Remote sleeps 15 s after the last press: tied to
+        # the link, its battery read "Unavailable" almost all the time.
+        available_fn=lambda s: (b := s.get("battery")) is not None and b >= 0,
         value_fn=lambda s: b if (b := s.get("battery")) is not None and b >= 0 else None,
     ),
     LydbroSensorDescription(
