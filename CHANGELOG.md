@@ -19,8 +19,14 @@ All notable changes to this integration are documented here.
 - The Previous key is now known, like Next: its presses arrive as
   events and device triggers (they used to be dropped), and there is a
   new virtual "Previous" button.
-- The "Beoremote link" sensor turns off while an Essence remote sleeps
-  between uses. That is the remote saving battery, not a fault.
+- The entities that describe the paired remote are now named for either
+  remote: "Remote link", "Remote battery" and "Remote" (they were
+  "Beoremote link", "Beoremote battery" and "Beoremote"). Only the
+  displayed names change. Entity IDs of an existing installation stay as
+  they are, so automations and dashboards keep working; a name you set
+  yourself is kept.
+- "Remote link" turns off while an Essence remote sleeps between uses.
+  That is the remote saving battery, not a fault.
 
 ## [1.0.2] - 2026-10-10
 

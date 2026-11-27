@@ -45,18 +45,18 @@
       "description": "The Lydbro bridge **{name}** at `{host}` entered safe mode after repeated crashes. The web UI is still reachable so you can fix the configuration and reboot the device. Once the bridge boots normally this notification will clear automatically."
     },
     "low_battery": {
-      "title": "Beoremote One battery low",
-      "description": "The Beoremote One paired with this Lydbro bridge is at **{battery}%**. Charge or replace the batteries. This notification will clear automatically once the battery recovers."
+      "title": "Remote battery low",
+      "description": "The remote paired with this Lydbro bridge is at **{battery}%**. Charge or replace the batteries. This notification will clear automatically once the battery recovers."
     }
   },
   "entity": {
     "binary_sensor": {
-      "ble_connected": { "name": "Beoremote link" },
+      "ble_connected": { "name": "Remote link" },
       "ethernet": { "name": "Ethernet" },
       "safe_mode": { "name": "Safe mode" }
     },
     "sensor": {
-      "battery": { "name": "Beoremote battery" },
+      "battery": { "name": "Remote battery" },
       "boot_phase": { "name": "Boot phase" },
       "firmware_version": { "name": "Firmware" },
       "ip_address": { "name": "IP address" },
@@ -123,7 +123,7 @@
       "scene": { "name": "Scene" }
     },
     "remote": {
-      "remote": { "name": "Beoremote" }
+      "remote": { "name": "Remote" }
     }
   }
 }

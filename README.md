@@ -61,10 +61,10 @@ connection; commands flow back through the same socket.
 | `event` | **Button** | Fires on every physical press. `event_type` is the button name (`Play`, `Next`, `Home`…); `kind` (`click` / `hold` / `release` / `double`) and `mode` (`MUSIC` / `TV` / …) come through as attributes. |
 | `event` | **Menu** | Fires when the user picks an item from the remote's vendor menu. `name` and `source` identify the menu and item. |
 | `event` | **Scene** | Fires when one of the four corner scene buttons is pressed. `event_type` is the physical position: `top_left`, `top_right`, `bottom_left`, `bottom_right`. |
-| `sensor` | Beoremote battery | Battery % of the paired Beoremote One (device class `battery`). |
+| `sensor` | Remote battery | Battery % of the paired remote (device class `battery`). |
 | `sensor` | Boot phase | Diagnostic - what the bridge is doing during startup. |
 | `sensor` | Firmware | Reported firmware version of the bridge. |
-| `binary_sensor` | Beoremote link | `connectivity` - is the remote currently connected over BLE. With a Beosound Essence Remote this turns off whenever the remote sleeps between uses. |
+| `binary_sensor` | Remote link | `connectivity` - is the remote currently connected over BLE. With a Beosound Essence Remote this turns off whenever the remote sleeps between uses. |
 | `binary_sensor` | Ethernet | Diagnostic. |
 | `binary_sensor` | Safe mode | `problem` - fires if the bridge has entered crash-loop safe mode. |
 | `button` | Reboot | Reboot the bridge. |
