@@ -56,6 +56,40 @@ client → {"t":"cmd","id":1,"cmd":"reboot"}
 server → {"t":"result","id":1,"ok":true}
 ```
 
+- `remote_type` (firmware 1.4.0+, additive, also in `state`) says which
+  remote is paired with the bridge: `"none"`, `"beoremote_one"` or
+  `"essence"` (Beosound Essence Remote). Older firmware omits it; treat a
+  missing field as unknown. An Essence sends `button_press` events only,
+  always with `mode` `"MUSIC"`: `Play`, `Next`, `Previous`, `Mute`,
+  `Volume Up`, `Volume Down`, kind `click` or `hold`, plus
+  `<Button> + Volume Up|Down` when the wheel is turned while a button is
+  held. Unlike a Beoremote One, an Essence button gives exactly one of
+  these per press: a `click`, or a `hold` with no `click`, or the wheel
+  combination events with neither. The `hold` comes after 500 ms, or on
+  release (only if the wheel was not turned) when that button also has a
+  hold-and-turn set. It sleeps between uses,
+  so `ble_connected` goes false and back.
+
+  Which of these are sent is set per gesture on the bridge. Each button has four slots, short press, long press, hold and
+  turn up, hold and turn down, and each slot is one of:
+  - **None**: nothing happens and no event is sent. This is what a new
+    bridge has for every long press and hold-and-turn, and what the
+    ready-made "Music" and "TV" choices on its Essence page use. So out
+    of the box only the four `click`s and the plain wheel arrive.
+  - **Only send to HA system**: the event is sent, the bridge does
+    nothing else.
+  - **A speaker or TV command**: the bridge runs it, and the event is
+    sent as well.
+
+  Two consequences for automations:
+  - A button whose long press and both hold-and-turn slots are None sends
+    its `click` the moment it is pressed. A button with any of them set
+    sends its `click` on release, since the bridge must first see whether
+    the press becomes a long press or a turn.
+  - Hold and turn: with "Only send to HA system", or with a volume
+    command, one event is sent per wheel step. With any other speaker or
+    TV command, one event is sent per hold and direction, however far the
+    wheel is turned.
 - `v` is the protocol major version. **v2 is current.** Server and
   client MUST match exactly; mismatches are rejected at handshake
   time (see Versioning).
@@ -105,7 +139,7 @@ evolution works without bumping `v`.
 ## State frames (server → client)
 
 ```jsonc
-{"t":"state","fw":"0.13.0","ip":"192.168.0.195","eth_up":true,"safe_mode":false,"boot_phase":"Ready","ble_connected":true,"battery":87,"source":"sonos_kitchen","remote_name":"Lab Beoremote One"}
+{"t":"state","fw":"0.13.0","ip":"192.168.0.195","eth_up":true,"safe_mode":false,"boot_phase":"Ready","ble_connected":true,"battery":87,"source":"sonos_kitchen","remote_name":"Lab Beoremote One","remote_type":"beoremote_one"}
 ```
 
 Sent automatically once after `hello_ack` (initial snapshot), and on
@@ -153,7 +187,7 @@ Unknown names produce `result.ok=false, error:"unknown key"`.
 
 | Group | Key names |
 |---|---|
-| Playback | `Play`, `Pause`, `Next`, `Fast Forward`, `Rewind` |
+| Playback | `Play`, `Pause`, `Next`, `Previous`, `Fast Forward`, `Rewind` |
 | Volume | `Volume Up`, `Volume Down`, `Mute` |
 | Power | `Power` |
 | Navigation | `Up`, `Down`, `Left`, `Right`, `Select`, `Menu`, `Back`, `Home` |

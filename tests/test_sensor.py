@@ -178,3 +178,23 @@ def test_battery_value_fn_handles_null() -> None:
     assert value_fn({"battery": -1}) is None  # sentinel negative
     assert value_fn({"battery": 0}) == 0  # falsy-but-valid
     assert value_fn({"battery": 87}) == 87
+
+
+def test_battery_is_available_whenever_a_level_is_known() -> None:
+    """The battery sensor shows the last known level also while the remote
+    is not connected, and is unavailable only when no level is known.
+
+    It used to be tied to the link. A Beosound Essence Remote sleeps 15
+    seconds after the last press, so its battery read "Unavailable" almost
+    all the time, although the bridge keeps (and keeps sending) the last
+    level on purpose.
+    """
+    from custom_components.lydbro.sensor import SENSORS
+
+    desc = next(d for d in SENSORS if d.key == "battery")
+    assert desc.available_fn is not None
+    assert desc.available_fn({"ble_connected": False, "battery": 49}) is True
+    assert desc.available_fn({"ble_connected": True, "battery": 49}) is True
+    assert desc.available_fn({"ble_connected": True, "battery": None}) is False
+    assert desc.available_fn({"ble_connected": False}) is False
+    assert desc.available_fn({"ble_connected": True, "battery": -1}) is False

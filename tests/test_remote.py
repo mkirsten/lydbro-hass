@@ -29,7 +29,7 @@ from custom_components.lydbro.const import DOMAIN
 
 from .fake_server import FakeLydbroServer
 
-REMOTE_ENTITY_ID = "remote.test_lydbro_one_beoremote"
+REMOTE_ENTITY_ID = "remote.test_lydbro_one_remote"
 
 
 async def _setup(hass: HomeAssistant, fake_server: FakeLydbroServer) -> None:
@@ -114,3 +114,40 @@ async def test_remote_turn_on_is_no_op(hass: HomeAssistant, fake_server: FakeLyd
     )
 
     assert fake_server.received_cmds == []
+
+
+async def test_existing_entity_id_survives_the_rename(
+    hass: HomeAssistant, fake_server: FakeLydbroServer
+) -> None:
+    """The entity was named "Beoremote" up to 1.0.x and is "Remote" from
+    1.1.0. An installation that already has it keeps its entity ID (the
+    registry goes by unique_id), so automations written against the old ID
+    keep working. Only a new installation gets the new ID."""
+    from homeassistant.helpers import entity_registry as er
+
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id="aa:bb:cc:dd:ee:ff",
+        data={
+            CONF_HOST: "127.0.0.1",
+            CONF_PORT: fake_server.port,
+            "device_id": "aa:bb:cc:dd:ee:ff",
+            "fw_version": "0.11.9.3",
+        },
+        title="Test Lydbro One",
+    )
+    entry.add_to_hass(hass)
+    old_id = "remote.test_lydbro_one_beoremote"
+    er.async_get(hass).async_get_or_create(
+        "remote",
+        DOMAIN,
+        "aa:bb:cc:dd:ee:ff_remote",
+        suggested_object_id="test_lydbro_one_beoremote",
+        config_entry=entry,
+    )
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert hass.states.get(old_id) is not None
+    assert hass.states.get(REMOTE_ENTITY_ID) is None
+

@@ -47,6 +47,7 @@ KNOWN_BUTTONS: Final = (
     "Play",
     "Pause",
     "Next",
+    "Previous",
     "Fast Forward",
     "Rewind",
     # Volume
@@ -91,6 +92,22 @@ KNOWN_BUTTONS: Final = (
     "8",
     "9",
 )
+
+# Extra button names the firmware publishes as events but that get no
+# virtual-remote button entity: the Beosound Essence Remote's wheel turned
+# while one of its four buttons is held, "<Button> + Volume Up/Down"
+# (Lydbro One firmware 1.4.0+ pairs with either remote). The bridge sends
+# one only when that gesture is switched on in its settings ("Only send to
+# HA system", or a speaker / TV command it also runs); out of the box they
+# are off. The four buttons themselves are Play, Next, Previous and Mute,
+# all in KNOWN_BUTTONS.
+_ESSENCE_PHYSICAL: Final = ("Play", "Next", "Previous", "Mute")
+ESSENCE_BUTTONS: Final = tuple(
+    f"{b} + Volume {d}" for b in _ESSENCE_PHYSICAL for d in ("Up", "Down")
+)
+
+# Every button name the event entity and the device triggers accept.
+EVENT_BUTTONS: Final = KNOWN_BUTTONS + ESSENCE_BUTTONS
 
 # Remote button press kinds published by the firmware
 BUTTON_KINDS: Final = ("click", "hold", "release", "double")

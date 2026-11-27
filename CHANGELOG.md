@@ -2,6 +2,39 @@
 
 All notable changes to this integration are documented here.
 
+## [1.1.0] - unreleased
+
+- Support for the Beosound Essence Remote (Lydbro One firmware 1.4.0 and
+  later can pair with either a Beoremote One or an Essence). Works with
+  earlier firmware too; only the Essence needs 1.4.0. Its four
+  buttons arrive as Play, Next, Previous and Mute. The button event
+  entity and the device triggers now also know its button-plus-wheel
+  combinations, for example "Mute + Volume Up". On an Essence a long
+  press arrives as a hold on its own, without a click first, so an
+  automation on the long press does not also run the short-press one.
+  Long presses and button-plus-wheel combinations are only sent when
+  they are switched on for that button on the bridge (its Essence page,
+  Custom, "Only send to HA system" or a speaker / TV command). Out of the box they are off, which is what lets the
+  buttons act the moment they are pressed.
+- The Previous key is now known, like Next: its presses arrive as
+  events and device triggers (they used to be dropped), and there is a
+  new virtual "Previous" button.
+- The entities that describe the paired remote are now named for either
+  remote: "Remote link", "Remote battery" and "Remote" (they were
+  "Beoremote link", "Beoremote battery" and "Beoremote"). Only the
+  displayed names change. Entity IDs of an existing installation stay as
+  they are, so automations and dashboards keep working; a name you set
+  yourself is kept.
+- "Remote link" turns off while an Essence remote sleeps between uses.
+  That is the remote saving battery, not a fault.
+- Fix: if setting up the integration is interrupted (Home Assistant
+  stopping or reloading it at that moment), its connection to the bridge
+  is now closed. It used to keep running in the background, which could
+  leave two connections to the same bridge until the next restart.
+- "Remote battery" shows the last known level also while the remote is
+  not connected (it used to read Unavailable then, which for an Essence
+  was nearly always). It is unavailable only until a level has been read.
+
 ## [1.0.2] - 2026-10-10
 
 - Ready for Home Assistant 2027.8: the device lookup behind Beoremote

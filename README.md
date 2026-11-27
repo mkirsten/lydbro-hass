@@ -61,10 +61,10 @@ connection; commands flow back through the same socket.
 | `event` | **Button** | Fires on every physical press. `event_type` is the button name (`Play`, `Next`, `Home`…); `kind` (`click` / `hold` / `release` / `double`) and `mode` (`MUSIC` / `TV` / …) come through as attributes. |
 | `event` | **Menu** | Fires when the user picks an item from the remote's vendor menu. `name` and `source` identify the menu and item. |
 | `event` | **Scene** | Fires when one of the four corner scene buttons is pressed. `event_type` is the physical position: `top_left`, `top_right`, `bottom_left`, `bottom_right`. |
-| `sensor` | Beoremote battery | Battery % of the paired Beoremote One (device class `battery`). |
+| `sensor` | Remote battery | Battery % of the paired remote (device class `battery`). |
 | `sensor` | Boot phase | Diagnostic - what the bridge is doing during startup. |
 | `sensor` | Firmware | Reported firmware version of the bridge. |
-| `binary_sensor` | Beoremote link | `connectivity` - is a Beoremote currently paired over BLE. |
+| `binary_sensor` | Remote link | `connectivity` - is the remote currently connected over BLE. With a Beosound Essence Remote this turns off whenever the remote sleeps between uses. |
 | `binary_sensor` | Ethernet | Diagnostic. |
 | `binary_sensor` | Safe mode | `problem` - fires if the bridge has entered crash-loop safe mode. |
 | `button` | Reboot | Reboot the bridge. |
@@ -82,7 +82,7 @@ don't need dashboard wiring:
 | `sensor` | Last button press | Timestamp (`device_class: timestamp`) of the most recent Beoremote press, with `name` / `kind` / `mode` as attributes. Perfect for a "last activity" card. |
 | `sensor` | Current mode | Enum (`music` / `tv` / `radio` / `homemedia` / `games` / `control`). Tracks whichever mode the remote was last observed in. Good for dashboard conditionals - show different cards based on what the user is doing. |
 | `sensor` | IP address | Diagnostic - the bridge's LAN address, for when you need to open its web UI from an automation. |
-| `button` | Play / Pause / Next / Fast Forward / Rewind / Volume Up / Volume Down / Mute / Power / Up / Down / Left / Right / Select / Menu / Back / Home / Info / Guide / Music / TV / List / Channel Up / Channel Down / Red / Green / Yellow / Blue / 0–9 | One virtual remote-key button per canonical Beoremote One event. Pressing each fires `send_remote_key` with the matching key, so you can drag e.g. **Play** onto a Lovelace card without scripting. |
+| `button` | Play / Pause / Next / Previous / Fast Forward / Rewind / Volume Up / Volume Down / Mute / Power / Up / Down / Left / Right / Select / Menu / Back / Home / Info / Guide / Music / TV / List / Channel Up / Channel Down / Red / Green / Yellow / Blue / 0–9 | One virtual remote-key button per canonical Beoremote One event. Pressing each fires `send_remote_key` with the matching key, so you can drag e.g. **Play** onto a Lovelace card without scripting. |
 
 ### Device triggers
 
@@ -264,8 +264,9 @@ directory, so removing the entry leaves no stray state behind.
   work but isn't actively exercised.
 - **Python 3.13 or newer** on the HA side - already satisfied by
   any modern HA install.
-- **A Lydbro One bridge** on firmware ≥ `0.12.3` with the Native
-  TCP v1 transport selected. The bridge's config UI at
+- **A Lydbro One bridge** on firmware `1.0.0` or later with the Native
+  TCP transport selected. The Beosound Essence Remote needs firmware
+  `1.4.0` or later. The bridge's config UI at
   `http://<bridge-ip>/` must have *HA integration → Native TCP* on
   - this integration does not speak MQTT or Webhook and won't
   connect to a bridge in the other modes.
@@ -279,7 +280,8 @@ fast with a readable error rather than silently garbling events.
 
 | lydbro-hass | Lydbro One FW | Protocol |
 |-------------|---------------|----------|
-| 1.0.0+      | 1.0.0 – 1.1.1 | v2       |
+| 1.1.0+      | 1.0.0+ (the Beosound Essence Remote needs 1.4.0+) | v2 |
+| 1.0.x       | 1.0.0+ (with an Essence, its Previous key and hold-and-turn events are dropped) | v2 |
 | 0.2.6       | 1.0.0+        | v2       |
 | 0.2.x       | 0.13.0 – 0.57.x | v2     |
 | 0.1.x       | 0.11.9.3 – 0.12.4 | v1   |

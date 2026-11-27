@@ -88,6 +88,55 @@ async def test_button_event_known_name_triggers_and_carries_attributes(
     assert state.attributes["mode"] == "MUSIC"
 
 
+async def test_button_event_essence_play_hold_triggers(
+    hass: HomeAssistant, fake_server: FakeLydbroServer
+) -> None:
+    """An Essence long press on its Play key arrives as Play with kind hold."""
+    await _setup(hass, fake_server)
+
+    await fake_server.push_event("button_press", name="Play", kind="hold", mode="MUSIC")
+    await _wait_for_state(
+        hass,
+        BUTTON_ENTITY_ID,
+        lambda s: s.attributes.get("event_type") == "Play",
+    )
+    state = hass.states.get(BUTTON_ENTITY_ID)
+    assert state is not None
+    assert state.attributes["kind"] == "hold"
+
+
+async def test_button_event_essence_play_combo_triggers(
+    hass: HomeAssistant, fake_server: FakeLydbroServer
+) -> None:
+    """The Essence's first key is called Play, also in the wheel combinations."""
+    await _setup(hass, fake_server)
+
+    await fake_server.push_event(
+        "button_press", name="Play + Volume Down", kind="click", mode="MUSIC"
+    )
+    await _wait_for_state(
+        hass,
+        BUTTON_ENTITY_ID,
+        lambda s: s.attributes.get("event_type") == "Play + Volume Down",
+    )
+
+
+async def test_button_event_essence_combo_triggers(
+    hass: HomeAssistant, fake_server: FakeLydbroServer
+) -> None:
+    """Wheel turned while a button is held arrives as '<Button> + Volume Up'."""
+    await _setup(hass, fake_server)
+
+    await fake_server.push_event(
+        "button_press", name="Mute + Volume Up", kind="click", mode="MUSIC"
+    )
+    await _wait_for_state(
+        hass,
+        BUTTON_ENTITY_ID,
+        lambda s: s.attributes.get("event_type") == "Mute + Volume Up",
+    )
+
+
 async def test_button_event_unknown_name_dropped(
     hass: HomeAssistant, fake_server: FakeLydbroServer
 ) -> None:
