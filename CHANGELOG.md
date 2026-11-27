@@ -4,8 +4,9 @@ All notable changes to this integration are documented here.
 
 ## [1.1.0] - unreleased
 
-- Support for the Beosound Essence Remote (Lydbro One firmware 1.3 and
-  later can pair with either a Beoremote One or an Essence). Its four
+- Support for the Beosound Essence Remote (Lydbro One firmware 1.4.0 and
+  later can pair with either a Beoremote One or an Essence). Works with
+  earlier firmware too; only the Essence needs 1.4.0. Its four
   buttons arrive as Play, Next, Previous and Mute. The button event
   entity and the device triggers now also know its button-plus-wheel
   combinations, for example "Mute + Volume Up". On an Essence a long
@@ -13,8 +14,7 @@ All notable changes to this integration are documented here.
   automation on the long press does not also run the short-press one.
   Long presses and button-plus-wheel combinations are only sent when
   they are switched on for that button on the bridge (its Essence page,
-  Custom, "Only send to HA system" or a speaker / TV command; firmware
-  1.3.28 and later). Out of the box they are off, which is what lets the
+  Custom, "Only send to HA system" or a speaker / TV command). Out of the box they are off, which is what lets the
   buttons act the moment they are pressed.
 - The Previous key is now known, like Next: its presses arrive as
   events and device triggers (they used to be dropped), and there is a

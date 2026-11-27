@@ -56,7 +56,7 @@ client → {"t":"cmd","id":1,"cmd":"reboot"}
 server → {"t":"result","id":1,"ok":true}
 ```
 
-- `remote_type` (firmware 1.3.0+, additive, also in `state`) says which
+- `remote_type` (firmware 1.4.0+, additive, also in `state`) says which
   remote is paired with the bridge: `"none"`, `"beoremote_one"` or
   `"essence"` (Beosound Essence Remote). Older firmware omits it; treat a
   missing field as unknown. An Essence sends `button_press` events only,
@@ -64,12 +64,13 @@ server → {"t":"result","id":1,"ok":true}
   `Volume Up`, `Volume Down`, kind `click` or `hold`, plus
   `<Button> + Volume Up|Down` when the wheel is turned while a button is
   held. Unlike a Beoremote One, an Essence button gives exactly one of
-  these per press: a `click`, or a `hold` after 500 ms with no `click`,
-  or the wheel combination events with neither. It sleeps between uses,
+  these per press: a `click`, or a `hold` with no `click`, or the wheel
+  combination events with neither. The `hold` comes after 500 ms, or on
+  release (only if the wheel was not turned) when that button also has a
+  hold-and-turn set. It sleeps between uses,
   so `ble_connected` goes false and back.
 
-  Which of these are sent is set per gesture on the bridge (firmware
-  1.3.28+). Each button has four slots, short press, long press, hold and
+  Which of these are sent is set per gesture on the bridge. Each button has four slots, short press, long press, hold and
   turn up, hold and turn down, and each slot is one of:
   - **None**: nothing happens and no event is sent. This is what a new
     bridge has for every long press and hold-and-turn, and what the

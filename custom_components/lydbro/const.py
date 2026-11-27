@@ -96,7 +96,7 @@ KNOWN_BUTTONS: Final = (
 # Extra button names the firmware publishes as events but that get no
 # virtual-remote button entity: the Beosound Essence Remote's wheel turned
 # while one of its four buttons is held, "<Button> + Volume Up/Down"
-# (Lydbro One firmware 1.3+ pairs with either remote). The bridge sends
+# (Lydbro One firmware 1.4.0+ pairs with either remote). The bridge sends
 # one only when that gesture is switched on in its settings ("Only send to
 # HA system", or a speaker / TV command it also runs); out of the box they
 # are off. The four buttons themselves are Play, Next, Previous and Mute,

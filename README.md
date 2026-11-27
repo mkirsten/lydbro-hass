@@ -264,8 +264,9 @@ directory, so removing the entry leaves no stray state behind.
   work but isn't actively exercised.
 - **Python 3.13 or newer** on the HA side - already satisfied by
   any modern HA install.
-- **A Lydbro One bridge** on firmware ≥ `0.12.3` with the Native
-  TCP v1 transport selected. The bridge's config UI at
+- **A Lydbro One bridge** on firmware `1.0.0` or later with the Native
+  TCP transport selected. The Beosound Essence Remote needs firmware
+  `1.4.0` or later. The bridge's config UI at
   `http://<bridge-ip>/` must have *HA integration → Native TCP* on
   - this integration does not speak MQTT or Webhook and won't
   connect to a bridge in the other modes.
@@ -279,8 +280,8 @@ fast with a readable error rather than silently garbling events.
 
 | lydbro-hass | Lydbro One FW | Protocol |
 |-------------|---------------|----------|
-| 1.1.0+      | 1.3.0+ (adds the Beosound Essence Remote) | v2 |
-| 1.0.0+      | 1.0.0 – 1.2.x | v2       |
+| 1.1.0+      | 1.0.0+ (the Beosound Essence Remote needs 1.4.0+) | v2 |
+| 1.0.x       | 1.0.0+ (with an Essence, its Previous key and hold-and-turn events are dropped) | v2 |
 | 0.2.6       | 1.0.0+        | v2       |
 | 0.2.x       | 0.13.0 – 0.57.x | v2     |
 | 0.1.x       | 0.11.9.3 – 0.12.4 | v1   |
